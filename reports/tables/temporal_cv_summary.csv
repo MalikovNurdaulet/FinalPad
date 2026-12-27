@@ -1,0 +1,4 @@
+﻿fold,validation_start,validation_end_exclusive,train_customers,gap_customers,validation_customers,train_first_order_max,train_label_end_max,validation_first_order_min,validation_first_order_max
+1,2010-11-01,2010-12-01,463,766,326,2010-08-02 15:26:00,2010-10-31 15:26:00,2010-11-01 10:08:00,2010-11-30 18:46:00
+2,2010-12-01,2011-02-01,618,937,148,2010-09-01 14:37:00,2010-11-30 14:37:00,2010-12-01 12:36:00,2011-01-31 14:18:00
+3,2011-02-01,2011-03-03,1255,448,140,2010-11-02 19:50:00,2011-01-31 19:50:00,2011-02-01 11:31:00,2011-03-02 15:28:00
