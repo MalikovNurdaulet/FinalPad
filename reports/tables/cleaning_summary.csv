@@ -1,0 +1,13 @@
+﻿metric,value
+raw_rows,1067371
+clean_rows,776596
+removed_rows,290775
+retained_pct,72.757832
+orders,36594
+customers,5852
+unique_products,4621
+countries,41
+first_order_date,2009-12-01 07:45:00
+last_order_date,2011-12-09 12:50:00
+orders_with_multiple_timestamps,64
+max_order_span_minutes,2.0
