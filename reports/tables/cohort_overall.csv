@@ -1,0 +1,2 @@
+﻿cohort,customers,partial_month,window_30_n,window_30_pct,window_60_n,window_60_pct,window_90_n,window_90_pct,repeat_30_n,repeat_30_pct,repeat_60_n,repeat_60_pct,repeat_90_n,repeat_90_pct
+ALL,1843,False,386,20.94411285946826,342,18.556701030927837,316,17.145957677699403,386,20.94411285946826,604,32.772653282691266,733,39.77211068909387
