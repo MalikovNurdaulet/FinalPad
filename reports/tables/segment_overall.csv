@@ -1,0 +1,2 @@
+﻿dimension,segment,n_total,n_low,n_rest,no_repeat_low,no_repeat_rest,risk_low_pct,risk_rest_pct,diff_pp,mean_amount_low,mean_amount_rest,small_group,cutoff_amount
+overall,ALL,1843,368,1475,258,852,70.1086956521739,57.76271186440678,12.345983787767125,95.65095108695652,506.6221423728814,False,140.49
