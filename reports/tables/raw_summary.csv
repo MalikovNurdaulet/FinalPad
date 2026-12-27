@@ -1,0 +1,10 @@
+﻿metric,value
+rows,1067371
+columns,8
+observed_unique_customers,5942
+observed_unique_invoices,53628
+observed_unique_stock_codes,5131
+observed_unique_countries,43
+min_date,2009-12-01 07:45:00
+max_date,2011-12-09 12:50:00
+positive_sale_candidate_rows,805549
