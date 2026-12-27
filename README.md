@@ -138,16 +138,26 @@ https://archive.ics.uci.edu/dataset/502/online+retail+ii
 FinalPad/
 ├── data/
 │   ├── raw/
+│   │   └── online_retail_II.xlsx
 │   └── processed/
 ├── docs/
-│   └── doc.md
+│   └── Гипотеза.md
 ├── notebooks/
 ├── reports/
 │   ├── figures/
 │   └── tables/
 ├── src/
+│   ├── __init__.py
+│   ├── config.py
+│   ├── data.py
+│   └── download.py
 ├── tests/
+│   └── test_data.py
 ├── .gitignore
+├── .python-version
+├── pyproject.toml
+├── requirements.txt
+├── uv.lock
 └── README.md
 ```
 ---
@@ -171,3 +181,55 @@ FinalPad/
 | Этап | Результат |
 |---|---|
 | 01 | Определены бизнес-вопрос, метрики, гипотезы, ограничения и структура проекта |
+
+
+## 8. Воспроизводимый запуск
+### 8.1. Установка через uv
+
+*Если uv установлен*
+```bash
+git clone https://github.com/MalikovNurdaulet/FinalPad.git
+cd FinalPad
+uv python install 3.12
+uv sync --locked
+```
+
+### 8.2. Загрузка исходного датасета
+```bash
+uv run --locked python -m src.download
+```
+При наличии локального датасета повторное скачивание не производится.
+
+### 8.3. Проверка загрузки
+```bash
+uv run --locked python -m src.data
+```
+| Показатель | Значение |
+|---|---:|
+| Year 2009-2010 | 525 461 |
+| Year 2010-2011 | 541 910 |
+| Всего строк | 1 067 371 |
+| Количество столбцов | 8 |
+
+Фактический период наблюдений:
+01.12.2009 07:45 — 09.12.2011 12:50.
+
+### 8.4. Тестирование
+```bash
+uv run --locked python -m pytest -v
+```
+5 автоматических тестов.
+
+### 8.5. Модули загрузки и конфигурации
+
+| Файл | Назначение |
+|---|---|
+| pyproject.toml | Конфигурация проекта и зависимости |
+| uv.lock | Фиксация версий зависимостей |
+| requirements.txt | Установка через pip |
+| src/config.py | Пути и бизнес-параметры |
+| src/download.py | Автоматическая загрузка исходных данных |
+| src/data.py | Проверка и объединение листов Excel |
+| tests/test_data.py | Автоматические тесты загрузки |
+
+На данном этапе очистка данных не выполнялась.
