@@ -62,3 +62,18 @@ METADATA_COLUMNS = (
 )
 
 TARGET_COLUMN = "target"
+
+TEST_START = "2011-06-01 00:00:00"
+
+CV_VALIDATION_WINDOWS = (
+    ("2010-11-01 00:00:00", "2010-12-01 00:00:00"),
+    ("2010-12-01 00:00:00", "2011-02-01 00:00:00"),
+    ("2011-02-01 00:00:00", "2011-03-03 00:00:00"),
+)
+
+DEVELOPMENT_DATA_PATH = (PROCESSED_DIR / "development.parquet")
+
+PURGED_DATA_PATH = (PROCESSED_DIR / "purged.parquet")
+
+TEST_DATA_PATH = (PROCESSED_DIR / "holdout_test.parquet")
+
