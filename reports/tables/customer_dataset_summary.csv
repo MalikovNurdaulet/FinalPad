@@ -1,0 +1,17 @@
+﻿metric,value
+observation_start,2009-12-01 00:00:00
+observation_end,2011-12-09 12:50:00
+warmup_end,2010-06-01 00:00:00
+horizon_days,90
+latest_eligible_first_order,2011-09-10 12:50:00
+observed_orders,36594
+observed_customers,5852
+excluded_warmup,2684
+customers_after_warmup,3168
+excluded_incomplete_followup,596
+eligible_customers,2572
+first_timestamp_ties,1
+model_features,12
+dataset_columns,17
+first_eligible_order,2010-06-01 09:42:00
+last_eligible_order,2011-09-09 14:14:00
