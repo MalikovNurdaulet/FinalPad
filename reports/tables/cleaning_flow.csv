@@ -1,0 +1,11 @@
+﻿step,rows_before,rows_removed,rows_after,reason
+exact_duplicates,1067371,34335,1033036,Remove identical raw rows; line identifiers are unavailable
+missing_customer_id,1033036,235151,797885,Customer-level retention requires an identified customer
+invalid_customer_id,797885,0,797885,Keep five-digit customer identifiers
+cancellation_invoice,797885,18390,779495,Cancellation is not a new purchase
+invalid_invoice_id,779495,0,779495,Keep six-digit sales invoices
+invalid_invoice_date,779495,0,779495,Purchase date is required for the observation window
+missing_stock_code,779495,0,779495,Product identity is required for basket features
+invalid_quantity,779495,0,779495,Keep positive integer quantities; exclude returns and adjustments
+invalid_price,779495,70,779425,Keep positive-price merchandise lines
+non_merchandise,779425,2829,776596,"Exclude shipping, fees, discounts, manual and test entries"
