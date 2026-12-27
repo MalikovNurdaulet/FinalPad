@@ -57,20 +57,28 @@ numpy==2.2.6
     #   finalpad
     #   matplotlib
     #   pandas
+    #   patsy
+    #   scipy
     #   seaborn
+    #   statsmodels
 openpyxl==3.1.5
     # via finalpad
 packaging==26.4
     # via
     #   ipykernel
     #   matplotlib
+    #   patsy
     #   pytest
+    #   statsmodels
 pandas==2.2.3
     # via
     #   finalpad
     #   seaborn
+    #   statsmodels
 parso==0.8.8
     # via jedi
+patsy==1.0.3
+    # via statsmodels
 pexpect==4.9.0 ; sys_platform != 'emscripten' and sys_platform != 'win32'
     # via ipython
 pillow==13.0.0
@@ -113,10 +121,16 @@ pyzmq==27.3.0
     # via
     #   ipykernel
     #   jupyter-client
+scipy==1.15.3
+    # via
+    #   finalpad
+    #   statsmodels
 seaborn==0.13.2
     # via finalpad
 stack-data==0.6.3
     # via ipython
+statsmodels==0.14.4
+    # via finalpad
 tornado==6.6.2
     # via
     #   ipykernel
