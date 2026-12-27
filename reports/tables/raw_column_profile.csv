@@ -1,0 +1,9 @@
+﻿column,dtype,missing,blank,missing_or_blank,missing_or_blank_pct,unique_non_null
+Invoice,string,0,0,0,0.0,53628
+StockCode,string,0,0,0,0.0,5305
+Description,string,4382,0,4382,0.410541,5698
+Quantity,int64,0,0,0,0.0,1057
+InvoiceDate,datetime64[ns],0,0,0,0.0,47635
+Price,float64,0,0,0,0.0,2807
+Customer ID,string,243007,0,243007,22.766873,5942
+Country,string,0,0,0,0.0,43

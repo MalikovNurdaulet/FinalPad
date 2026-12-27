@@ -1,0 +1,4 @@
+﻿variable,scope_rows,q1,q3,lower_bound,upper_bound,below_bound,above_bound,outlier_rows,outlier_pct
+Quantity,805549,2.0,12.0,-13.0,27.0,0,51983,51983,6.453115
+Price,805549,1.25,3.75,-2.5,7.5,0,67346,67346,8.360261
+LineAmount,805549,4.949999999999999,19.5,-16.875000000000004,41.325,0,66382,66382,8.240591

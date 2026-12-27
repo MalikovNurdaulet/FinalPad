@@ -1,0 +1,22 @@
+﻿issue,rows,pct_all_rows,note
+missing_customer_id,243007,22.766873,Cannot identify a customer
+missing_description,4382,0.410541,Product description absent
+missing_invoice,0,0.0,Order identifier absent
+missing_stock_code,0,0.0,Product identifier absent
+missing_country,0,0.0,Country absent
+missing_or_invalid_date,0,0.0,Date cannot be parsed
+missing_or_invalid_quantity,0,0.0,Quantity is not finite numeric
+missing_or_invalid_price,0,0.0,Price is not finite numeric
+exact_duplicate_excess,34335,3.216782,Copies after the first identical row
+exact_duplicate_group_rows,67242,6.299778,All rows in duplicate groups
+cancellation_invoice,19494,1.826357,Invoice starts with C
+nonstandard_invoice,6,0.000562,Neither six-digit invoice nor C-prefixed invoice
+negative_quantity,22950,2.150143,Possible return or adjustment
+zero_quantity,0,0.0,No purchased units
+fractional_quantity,0,0.0,Quantity is not an integer
+negative_price,5,0.000468,Possible accounting adjustment
+zero_price,6202,0.581054,Free item or adjustment
+negative_quantity_without_cancellation,3457,0.32388,Negative quantity without C prefix
+nonnegative_quantity_with_cancellation,1,9.4e-05,Cancellation with nonnegative quantity
+invalid_customer_id_format,0,0.0,Customer ID is not five digits
+nonstandard_stock_code,6093,0.570842,"Not five digits followed by optional letters; review, not automatic exclusion"
