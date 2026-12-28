@@ -7,7 +7,7 @@
 **Тема:** ИТОГОВЫЙ ПРОЕКТ  
 **Специальность:** Прикладная статистика и Data Science  
 **Проверил(а):** Тихонова О. А.  
-**Репозиторий:** [MalikovNurdaulet/MLOps](https://github.com/MalikovNurdaulet/MLOps)
+**Репозиторий:** [MalikovNurdaulet/FinalPad](https://github.com/MalikovNurdaulet/FinalPad)
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![uv](https://img.shields.io/badge/uv-Package_Manager-6E56CF)
