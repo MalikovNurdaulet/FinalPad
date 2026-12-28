@@ -1,0 +1,7 @@
+outcome,first_order_amount,unique_products,country,model_score,selected_baseline
+FP,31.25,1,United Kingdom,0.9047318760107196,True
+FP,118.80000000000001,1,United Kingdom,0.8252149150750964,True
+FP,675.0,1,United Kingdom,0.7997507850590735,False
+FN,770.0699999999999,48,Norway,0.1369544082668209,False
+FN,548.12,49,United Kingdom,0.24950699135014606,False
+FN,1390.39,53,Finland,0.2533569804141315,False
