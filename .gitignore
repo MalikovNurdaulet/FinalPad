@@ -41,3 +41,6 @@ airflow.cfg
 # Operating system
 .DS_Store
 Thumbs.db
+
+models/*.joblib
+catboost_info/

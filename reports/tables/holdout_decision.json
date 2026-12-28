@@ -1,0 +1,11 @@
+{
+  "selected_ml": "catboost",
+  "recommended_policy": "lowest_amount",
+  "delta_precision": -0.01449275362318847,
+  "ci95_low": -0.13043478260869568,
+  "ci95_high": 0.11594202898550732,
+  "one_sided_95_lower": -0.10217391304347807,
+  "reject_h0": false,
+  "n_boot": 5000,
+  "overlap_selected": 31
+}

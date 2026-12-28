@@ -1,0 +1,37 @@
+{
+  "selected_ml": "catboost",
+  "recommended_policy": "catboost",
+  "selection_metric": "pooled_cv_precision_at_k",
+  "cv_precision_at_k": 0.7459016393442623,
+  "baseline_cv_precision_at_k": 0.7377049180327869,
+  "features": [
+    "first_order_amount",
+    "total_quantity",
+    "unique_products",
+    "line_count",
+    "min_unit_price",
+    "max_unit_price",
+    "avg_unit_price",
+    "country",
+    "order_hour",
+    "day_of_week",
+    "month",
+    "is_weekend"
+  ],
+  "budget_share": 0.2,
+  "random_state": 42,
+  "cv_windows": [
+    [
+      "2010-11-01 00:00:00",
+      "2010-12-01 00:00:00"
+    ],
+    [
+      "2010-12-01 00:00:00",
+      "2011-02-01 00:00:00"
+    ],
+    [
+      "2011-02-01 00:00:00",
+      "2011-03-03 00:00:00"
+    ]
+  ]
+}
