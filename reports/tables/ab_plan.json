@@ -1,0 +1,18 @@
+{
+  "status": "planned_not_run",
+  "strategy": "lowest_amount",
+  "historical_selected": 69,
+  "historical_repeat": 27,
+  "historical_repeat_rate": 0.391304347826087,
+  "planned_treatment_rate": 0.44130434782608696,
+  "alpha": 0.05,
+  "power": 0.8,
+  "mde": 0.05,
+  "n_per_group": 1525,
+  "total_randomized": 3050,
+  "min_new_customers_ideal": 15250,
+  "eligible_share": 0.2,
+  "planned_discount_share": 0.1,
+  "followup_days": 90,
+  "random_state": 42
+}
