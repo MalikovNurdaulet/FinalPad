@@ -190,6 +190,7 @@ FinalPad/
 | 08 | Когортный анализ (Cohort Analysis) |
 | 09 | Сегментный анализ и парадокс Симпсона|
 | 10 | Статистическая проверка гипотез|
+| 11 | Baseline и бизнес-метрики|
 
 ## 8. Воспроизводимый запуск
 ### 8.1. Установка через uv
@@ -939,3 +940,50 @@ uv run --locked python -m src.hypotheses
 - [Jupyter Notebook](notebooks/04_hypothesis_testing.ipynb)
 
 
+## 17. Baseline и бизнес-метрики
+### Методология
+Сравниваются две базовые стратегии:
+1. Случайный отбор 20% новых клиентов (random_state=42).
+2. Отбор 20% клиентов с минимальной суммой первого заказа.
+
+Основная метрика — Precision@20%.
+Дополнительные метрики:
+
+- Recall@20%;
+- Lift@20%;
+- количество TP, FP, FN и TN.
+
+### Воспроизведение
+
+```bash
+uv run --locked python -m src.baseline
+```
+
+### Результаты на Development
+
+| Стратегия | Выбрано | TP | FP | Precision | Recall | Lift |
+|---|---:|---:|---:|---:|---:|---:|
+| Random | 368 | 217 | 151 | 58,97% | 19,55% | 0,9791 |
+| Lowest amount | 368 | 258 | 110 | 70,11% | 23,24% | 1,1641 |
+
+![Baseline comparison](reports/figures/baseline_precision.png)
+
+**Вывод:** при одинаковом бюджете простое правило выявляет на 41 клиента с риском невозврата больше,
+чем случайный отбор с фиксированным seed=42.
+
+Теоретический Precision случайного отбора равен
+доле невозврата в Development — 60,23%.
+
+Простое правило превосходит этот показатель
+на 9,88 процентного пункта.
+
+### Артефакты
+
+- [Метрики baseline](reports/tables/baseline_metrics.csv)
+- [Теоретический случайный baseline](reports/tables/baseline_random_reference.csv)
+- [График](reports/figures/baseline_precision.png)
+
+### Тестирование
+```bash
+uv run --locked python -m pytest tests/test_baseline.py -v
+```
