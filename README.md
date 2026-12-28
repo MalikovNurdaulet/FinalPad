@@ -191,6 +191,7 @@ FinalPad/
 | 09 | Сегментный анализ и парадокс Симпсона|
 | 10 | Статистическая проверка гипотез|
 | 11 | Baseline и бизнес-метрики|
+| 12 | Обучение и сравнение моделей машинного обучения|
 
 ## 8. Воспроизводимый запуск
 ### 8.1. Установка через uv
@@ -986,4 +987,67 @@ uv run --locked python -m src.baseline
 ### Тестирование
 ```bash
 uv run --locked python -m pytest tests/test_baseline.py -v
+```
+
+## 18. Обучение моделей машинного обучения
+### Методология
+Сравниваются три модели:
+- Logistic Regression;
+- Random Forest;
+- CatBoost.
+
+Модели сравниваются с двумя базовыми стратегиями:
+- Random Baseline;
+- Lowest First-order Amount.
+
+Все модели используют обучаемую предобработку в sklearn Pipeline.
+Временная кросс-валидация состоит из трёх фолдов.
+При обучении используются только клиенты,
+90-дневный период наблюдения которых завершился
+до начала соответствующего validation.
+Основная метрика — объединённый Precision@20%.
+
+### Воспроизведение
+```bash
+uv sync --locked --group dev
+uv run --locked python -m src.train
+```
+
+### Результаты кросс-валидации
+| Стратегия | Precision@20% | Recall@20% | Lift@20% | TP |
+|---|---:|---:|---:|---:|
+| CatBoost | 74,59% | 22,14% | 1,1143 | 91 |
+| Lowest amount | 73,77% | 21,90% | 1,1021 | 90 |
+| Logistic Regression | 72,13% | 21,41% | 1,0776 | 88 |
+| Random | 72,13% | 21,41% | 1,0776 | 88 |
+| Random Forest | 69,67% | 20,68% | 1,0408 | 85 |
+![Model comparison](reports/figures/model_cv_precision.png)
+
+**Вывод:** CatBoost демонстрирует наибольший Precision@20%. Преимущество относительно простого правила составляет
+0,82 процентного пункта, или одного дополнительного
+клиента при бюджете 122 клиента.
+
+### Разброс Precision между фолдами
+| Стратегия | Средний Precision | Стандартное отклонение, п.п. |
+|---|---:|---:|
+| CatBoost | 75,50% | 6,30 |
+| Lowest amount | 74,99% | 6,74 |
+| Logistic Regression | 72,65% | 5,95 |
+| Random | 74,72% | 8,06 |
+| Random Forest | 71,07% | 10,17 |
+
+### Выбор модели
+CatBoost выбран кандидатом для финальной оценки
+
+После выбора модель переобучается на полном Development и сохраняется вместе с Pipeline.
+
+### Артефакты
+
+- [Метрики по фолдам](reports/tables/model_cv_folds.csv)
+- [Сравнение стратегий](reports/tables/model_cv_summary.csv)
+- [Выбор модели](reports/tables/model_selection.json)
+
+### Автоматические тесты
+```bash
+uv run --locked python -m pytest tests/test_train.py -v
 ```

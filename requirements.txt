@@ -4,6 +4,8 @@ appnope==1.0.0 ; sys_platform == 'darwin'
     # via ipykernel
 asttokens==3.0.2
     # via stack-data
+catboost==1.2.8
+    # via finalpad
 cffi==2.1.1 ; implementation_name == 'pypy'
     # via pyzmq
 colorama==0.4.6 ; sys_platform == 'win32'
@@ -24,6 +26,8 @@ executing==2.3.0
     # via stack-data
 fonttools==4.69.1
     # via matplotlib
+graphviz==0.21
+    # via catboost
 iniconfig==2.3.1
     # via pytest
 ipykernel==6.29.5
@@ -33,6 +37,10 @@ ipython-pygments-lexers==1.2.0
     # via ipython
 jedi==0.20.2
     # via ipython
+joblib==1.4.2
+    # via
+    #   finalpad
+    #   scikit-learn
 jupyter-client==8.10.0
     # via ipykernel
 jupyter-core==5.9.1
@@ -43,21 +51,26 @@ kiwisolver==1.5.1
     # via matplotlib
 matplotlib==3.10.3
     # via
+    #   catboost
     #   finalpad
     #   seaborn
 matplotlib-inline==0.2.2
     # via
     #   ipykernel
     #   ipython
+narwhals==2.31.0
+    # via plotly
 nest-asyncio==1.6.0
     # via ipykernel
 numpy==2.2.6
     # via
+    #   catboost
     #   contourpy
     #   finalpad
     #   matplotlib
     #   pandas
     #   patsy
+    #   scikit-learn
     #   scipy
     #   seaborn
     #   statsmodels
@@ -68,10 +81,12 @@ packaging==26.4
     #   ipykernel
     #   matplotlib
     #   patsy
+    #   plotly
     #   pytest
     #   statsmodels
 pandas==2.2.3
     # via
+    #   catboost
     #   finalpad
     #   seaborn
     #   statsmodels
@@ -85,6 +100,8 @@ pillow==13.0.0
     # via matplotlib
 platformdirs==4.16.0
     # via jupyter-core
+plotly==7.3.0
+    # via catboost
 pluggy==1.7.0
     # via pytest
 prompt-toolkit==3.0.53
@@ -121,16 +138,24 @@ pyzmq==27.3.0
     # via
     #   ipykernel
     #   jupyter-client
+scikit-learn==1.6.1
+    # via finalpad
 scipy==1.15.3
     # via
+    #   catboost
     #   finalpad
+    #   scikit-learn
     #   statsmodels
 seaborn==0.13.2
     # via finalpad
+six==1.17.0
+    # via catboost
 stack-data==0.6.3
     # via ipython
 statsmodels==0.14.4
     # via finalpad
+threadpoolctl==3.8.0
+    # via scikit-learn
 tornado==6.6.2
     # via
     #   ipykernel
