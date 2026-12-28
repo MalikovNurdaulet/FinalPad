@@ -1,0 +1,2 @@
+customers,selected,expected_tp,expected_precision,expected_recall,expected_lift,random_tp_95_low,random_tp_95_high
+1843,368,221.63863266413458,0.6022788931090614,0.19967444384156266,1.0,205,238
