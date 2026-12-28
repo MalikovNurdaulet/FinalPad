@@ -193,6 +193,7 @@ FinalPad/
 | 11 | Baseline и бизнес-метрики|
 | 12 | Обучение и сравнение моделей машинного обучения|
 | 13 | Финальная оценка|
+| 14 | Интерпретация модели и анализ ошибок|
 
 ## 8. Воспроизводимый запуск
 ### 8.1. Установка через uv
@@ -1118,3 +1119,67 @@ uv run --locked python -m pytest tests/test_evaluate.py -v
 - [Итоговое решение](reports/tables/holdout_decision.json)
 - [Сравнение стратегий](reports/figures/holdout_precision.png)
 - [Bootstrap-анализ](reports/figures/holdout_delta.png)
+
+## 20. Интерпретация модели и анализ ошибок
+Для интерпретации CatBoost применён метод Permutation Importance.
+Важность каждого признака оценивается по среднему снижению Precision@20% и ROC-AUC после 30 случайных перемешиваний.
+Модель и гиперпараметры остаются зафиксированными.
+
+### Важность признаков
+| Признак | Снижение Precision@20%, п.п. |
+|---|---:|
+| unique_products | 5,12 |
+| line_count | 4,20 |
+| min_unit_price | 3,29 |
+| max_unit_price | 3,00 |
+| day_of_week | 2,75 |
+| avg_unit_price | 1,50 |
+| first_order_amount | 1,35 |
+
+![Feature importance](reports/figures/feature_importance.png)
+
+Наиболее важным признаком для прогнозирования невозврата
+оказалось количество уникальных товаров первого заказа.
+
+### Сравнение стратегий
+
+| Группа | Клиентов | Не вернулись | Доля невозврата |
+|---|---:|---:|---:|
+| Both | 31 | 23 | 74,19% |
+| Model only | 38 | 18 | 47,37% |
+| Baseline only | 38 | 19 | 50,00% |
+| Neither | 241 | 103 | 42,74% |
+
+![Selection overlap](reports/figures/selection_overlap.png)
+
+Среди клиентов, выбранных обеими стратегиями,
+наблюдается наиболее высокая доля невозврата — 74,19%.
+
+### Анализ ошибок CatBoost
+
+| Группа | Клиентов | Медианная сумма заказа, GBP |
+|---|---:|---:|
+| TP | 41 | 121,74 |
+| FP | 28 | 175,96 |
+| FN | 122 | 298,77 |
+| TN | 157 | 322,53 |
+
+Модель пропускает часть клиентов с относительно
+крупными первыми заказами.
+
+Из-за ограничения маркетингового бюджета невозможно
+охватить всех клиентов с высоким риском невозврата.
+
+### Воспроизведение
+
+```bash
+uv run --locked python -m src.interpret
+uv run --locked python -m pytest tests/test_interpret.py -v
+```
+
+### Артефакты
+
+- [Важность признаков](reports/tables/feature_importance.csv)
+- [Пересечение стратегий](reports/tables/selection_overlap.csv)
+- [Профили ошибок](reports/tables/error_profiles.csv)
+- [Примеры ошибок](reports/tables/error_examples.csv)

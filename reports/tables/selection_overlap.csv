@@ -1,0 +1,5 @@
+group,customers,nonreturn,returned,nonreturn_rate
+both,31,23,8,0.7419354838709677
+model_only,38,18,20,0.47368421052631576
+baseline_only,38,19,19,0.5
+neither,241,103,138,0.42738589211618255
